@@ -4,9 +4,12 @@
  * Safety model (what the agent may do unaided vs. never):
  *   SAFE  : snapshot, log, ledger, forks, diff — read-only or additive.
  *   SAFE  : fork — creates worktrees, touches nothing existing.
- *   GUARDED: rewind — always takes a pre-rewind safety snapshot (the CLI does
- *            this itself) and defaults to --keep (refuses to clobber dirty
- *            uncommitted work unless hard=true is passed explicitly).
+ *   GUARDED: rewind — rewrites the working tree to a snapshot state (never
+ *            moves HEAD or the branch). The CLI takes a pre-rewind safety
+ *            snapshot itself before touching anything, so a rewind is always
+ *            undoable and no `hard`/consent flag is needed or forwarded
+ *            (the CLI accepts `--hard` only for API compatibility; both modes
+ *            are safe because of that pre-snapshot).
  *   GUARDED: merge_winner, prune — destructive to fork timelines only, never
  *            to the main line. Require an exact fork name (or all=true for prune).
  *
